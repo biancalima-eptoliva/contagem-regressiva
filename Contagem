@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="timer"></h1>
+
+<script>
+  // Data final da contagem
+  var countDownDate = new Date("Jul 30, 2026 23:59:59").getTime();
+
+  // Atualiza a cada 1 segundo
+  var x = setInterval(function() {
+
+    var now = new Date().getTime();
+    var distance = countDownDate - now;
+
+    // Cálculos
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Mostrar na tela
+    document.getElementById("timer").innerHTML =
+      days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+
+    // Quando acabar
+    if (distance < 0) {
+      clearInterval(x);
+      document.getElementById("timer").innerHTML = "Terminou!";
+    }
+
+  }, 1000);
+</script>
+
+</body>
+</html>
